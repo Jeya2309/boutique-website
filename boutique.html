@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Royal Boutique</title>
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            background:#fff0f5;
+        }
+
+        header{
+            background:#b30059;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+
+        /* LOGIN PAGE */
+        .login-page{
+            text-align:center;
+            padding:100px;
+        }
+
+        .login-page input{
+            padding:10px;
+            margin:10px;
+            width:250px;
+        }
+
+        .login-page button{
+            padding:10px 20px;
+            background:#b30059;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        /* PRODUCT SECTION */
+        .products{
+            display:none;
+            padding:40px;
+            text-align:center;
+        }
+
+        .card{
+            display:inline-block;
+            background:white;
+            width:280px;
+            margin:20px;
+            padding:15px;
+            box-shadow:0 0 10px grey;
+        }
+
+        .card img{
+            width:100%;
+            height:300px;
+            object-fit:cover;
+        }
+
+        .card button{
+            background:#b30059;
+            color:white;
+            border:none;
+            padding:10px;
+            cursor:pointer;
+        }
+
+        /* ORDER FORM */
+        .order-form{
+            display:none;
+            text-align:center;
+            padding:30px;
+        }
+
+        .order-form input{
+            padding:10px;
+            margin:8px;
+            width:250px;
+        }
+
+        .order-form button{
+            padding:10px 20px;
+            background:#b30059;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+
+    <script>
+        function login(){
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if(username=="" || password==""){
+                alert("Please enter username and password");
+            }
+            else{
+                document.getElementById("loginPage").style.display="none";
+                document.getElementById("productPage").style.display="block";
+            }
+        }
+
+        function orderProduct(product,price){
+            document.getElementById("productPage").style.display="none";
+            document.getElementById("orderPage").style.display="block";
+            document.getElementById("productName").value=product;
+            document.getElementById("productPrice").value=price;
+        }
+
+        function placeOrder(){
+            var name=document.getElementById("customerName").value;
+            var contact=document.getElementById("contactNumber").value;
+
+            if(name=="" || contact==""){
+                alert("Please enter your name and contact number");
+            }
+            else{
+                alert("Order placed successfully!\nWe will contact you soon.");
+                location.reload();
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>Royal Boutique</h1>
+</header>
+
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Username"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- PRODUCT PAGE -->
+<div class="products" id="productPage">
+
+    <!-- SAREE -->
+    <div class="card">
+        <img src="https://assets0.mirraw.com/images/11125873/Beautiful_Pink_Silk_Saree_large.jpg">
+        <h3>Designer Saree</h3>
+        <p>₹3000</p>
+        <button onclick="orderProduct('Designer Saree',3000)">Order Now</button>
+    </div>
+
+    <!-- SHORT KURTI -->
+    <div class="card">
+        <img src="https://assets0.mirraw.com/images/10387485/short_kurti_large.jpg">
+        <h3>Short Kurti</h3>
+        <p>₹1500</p>
+        <button onclick="orderProduct('Short Kurti',1500)">Order Now</button>
+    </div>
+
+    <!-- GRAND LEHENGA -->
+    <div class="card">
+        <img src="https://assets0.mirraw.com/images/11111173/Bridal_Red_Lehenga_large.jpg">
+        <h3>Grand Lehenga</h3>
+        <p>₹5000</p>
+        <button onclick="orderProduct('Grand Lehenga',5000)">Order Now</button>
+    </div>
+
+</div>
+
+<!-- ORDER PAGE -->
+<div class="order-form" id="orderPage">
+    <h2>Place Your Order</h2>
+
+    <input type="text" id="productName" readonly><br>
+    <input type="text" id="productPrice" readonly><br>
+    <input type="text" id="customerName" placeholder="Enter Your Name"><br>
+    <input type="text" id="contactNumber" placeholder="Enter Contact Number"><br>
+
+    <button onclick="placeOrder()">Confirm Order</button>
+</div>
+
+</body>
+</html>
